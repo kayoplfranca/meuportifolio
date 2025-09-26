@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfólio e Histórico Profissional</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts para tipografia -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e variáveis CSS */
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background: var(--dark);
+            color: #e0e0e0;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 160px 1rem 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 100px 2rem 2rem;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        body.dark-mode .navbar {
+            background: #2d2d2d;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        body.dark-mode .navbar-title {
+            color: #ecf0f1;
+        }
+
+        .navbar-controls {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .controls-container {
+            background: rgba(45, 45, 45, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .navbar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1rem 2rem;
+            }
+            
+            .navbar-title {
+                text-align: left;
+                width: auto;
+            }
+            
+            .controls-container {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-end;
+                width: auto;
+                max-width: none;
+                padding: 0.5rem 1rem;
+                border-radius: 30px;
+            }
+        }
+
+        /* Controles */
+        .control-group {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .control-group {
+                width: auto;
+            }
+        }
+
+        #languageSelect {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            background: #f0f0f0;
+            color: #333;
+            cursor: pointer;
+            font-weight: 500;
+            appearance: none;
+            padding-right: 2.5rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            background-size: 16px 12px;
+            font-size: 1rem;
+        }
+
+        body.dark-mode #languageSelect {
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23e0e0e0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        }
+
+        .theme-toggle {
+            flex: 1;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #3a3a3a;
+            color: #e0e0e0;
+        }
+
+        .theme-toggle i {
+            font-size: 1.2rem;
+        }
+
+        @media (min-width: 768px) {
+            #languageSelect {
+                padding: 0.5rem 2rem 0.5rem 1rem;
+                min-width: 150px;
+            }
+            
+            .theme-toggle {
+                padding: 0.5rem 1rem;
+                min-width: 120px;
+            }
+        }
+
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        body.dark-mode .header h1 {
+            color: #ecf0f1;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        body.dark-mode .header .subtitle {
+            color: #74b9ff;
+        }
+
+        /* Foto do perfil */
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 1.5rem auto;
+            display: block;
+            border: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .profile-photo {
+            border-color: #74b9ff;
+        }
+
+        /* Social links com tooltips */
+        .social {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .social-link {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .social-link {
+            color: #74b9ff;
+            border-color: #74b9ff;
+        }
+
+        body.dark-mode .social-link:hover {
+            background: #74b9ff;
+            color: #1a1a1a;
+        }
+
+        .social-tooltip {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--secondary) transparent transparent transparent;
+        }
+
+        .social-item:hover .social-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Seções */
+        .section {
+            background: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .section {
+            background: #2d2d2d;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .section h2 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .section h2 {
+            color: #ecf0f1;
+            border-bottom-color: #74b9ff;
+        }
+
+        .section h3 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .section h3 {
+            color: #74b9ff;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Listas estilizadas */
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section li {
+            background: var(--light);
+            margin-bottom: 0.8rem;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .section li:not(:last-child) {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .section li:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section li:hover {
+            transform: translateX(5px);
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+            background: #e9f5ff;
+            cursor: pointer;
+        }
+
+        body.dark-mode .section li {
+            background: #3a3a3a;
+            border-left-color: #74b9ff;
+        }
+
+        body.dark-mode .section li:hover {
+            background: #3d4a56;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .section strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        body.dark-mode .section strong {
+            color: #ecf0f1;
+        }
+
+        /* Modal para experiências */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--white);
+            margin: 2rem;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        body.dark-mode .modal-content {
+            background: #2d2d2d;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-body h4 {
+            color: var(--secondary);
+            margin: 1.5rem 0 0.5rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .modal-body h4 {
+            color: #ecf0f1;
+        }
+
+        .modal-body ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+            background: none;
+            border-left: none;
+            padding: 0;
+            transform: none;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-item {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .tech-item {
+            background: #74b9ff;
+            color: #1a1a1a;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 160px 1rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .social {
+                gap: 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .social-link {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-title" data-i18n="title">Kayo Patryc Franca - Currículo</div>
+
+        <div class="navbar-controls">
+            <div class="controls-container">
+                <div class="control-group">
+                    <select id="languageSelect" aria-label="Selecionar idioma">
+                        <option value="pt">🇧🇷 Português</option>
+                        <option value="en">🇺🇸 English</option>
+                        <option value="es">🇪🇸 Español</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                        <span data-i18n="theme-light">Modo Claro</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1>Kayo Patryc Franca</h1>
+            <img src="https://github.com/kayoplfranca/meusite/raw/main/1750349260480.jpeg" alt="Foto de Kayo Franca" class="profile-photo">
+            <p class="subtitle" data-i18n="subtitle">Analista de Infraestrutura • SRE • DevOps 👨🏾‍💻</p>
+
+            <div class="social">
+                <div class="social-item">
+                    <a href="https://github.com/kayopfranca" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i> <span data-i18n="github">GitHub</span>
+                    </a>
+                    <span class="social-tooltip">kayopfranca</span>
+                </div>
+                <div class="social-item">
+                    <a href="https://www.linkedin.com/in/kayopfranca/" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i> <span data-i18n="linkedin">LinkedIn</span>
+                    </a>
+                    <span class="social-tooltip">Analista de Infraestrutura e Suporte Pleno</span>
+                </div>
+                <div class="social-item">
+                    <a href="mailto:kayo.ti@outlook.com" class="social-link">
+                        <i class="fas fa-envelope"></i> <span data-i18n="email">Email</span>
+                    </a>
+                    <span class="social-tooltip">kayo.ti@outlook.com</span>
+                </div>
+                <div class="social-item">
+                    <a href="tel:+5562984144790" class="social-link">
+                        <i class="fas fa-phone"></i> <span data-i18n="phone">Telefone</span>
+                    </a>
+                    <span class="social-tooltip">+55 62 98414-4790</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Resumo Profissional -->
+<!-- Resumo Profissional -->
+<section class="section">
+    <h2 data-i18n="resume-title">Resumo Profissional</h2>
+    <p data-i18n="resume-p1">
+        Profissional de TI com mais de 10 anos de experiência em Infraestrutura e Suporte Técnico, atuando em ambientes corporativos e críticos. Experiência em administração e monitoramento de servidores Linux e Windows, com uso de ferramentas como Zabbix, Grafana, Postman e Bacula.
+    </p>
+    <p data-i18n="resume-p2">
+        Habilidade em automação com Bash, Python, PowerShell e scripts PL/SQL para bancos Oracle e PostgreSQL. Atuação em sustentação de servidores web (NGINX, Apache, Jetty, IIS) e gerenciamento de infraestrutura em nuvem, especialmente Oracle Cloud Infrastructure (OCI) e AWS.
+    </p>
+    <p data-i18n="resume-p3">
+        Experiência em Gestão de Mudanças (GMUD), metodologias ágeis Kanban e Scrum, e suporte a práticas SRE para alta disponibilidade e resolução rápida de incidentes. Perfil proativo com foco em melhoria contínua e comunicação eficiente com clientes e equipes.
+    </p>
+</section>
+        <!-- Competências -->
+        <section class="section">
+            <h2 data-i18n="skills-title">Principais Competências</h2>
+            <ul class="skills-list">
+                <li data-i18n="skill-1">Administração de Sistemas Linux/Windows Server</li>
+                <li data-i18n="skill-2">Monitoramento (Zabbix, Grafana, Prometheus)</li>
+                <li data-i18n="skill-3">Contêinerização e Orquestração (Docker, Kubernetes)</li>
+                <li data-i18n="skill-4">Automação (Shell Script, Python, Ansible)</li>
+                <li data-i18n="skill-5">CI/CD (GitLab, GitHub Actions)</li>
+                <li data-i18n="skill-6">Bancos de Dados (Oracle, PostgreSQL, MySQL)</li>
+                <li data-i18n="skill-7">Práticas SRE e DevOps</li>
+                <li data-i18n="skill-8">Infraestrutura como Código (Terraform)</li>
+            </ul>
+        </section>
+
+        <!-- Experiência -->
+        <section class="section">
+            <h2 data-i18n="experience-title">Experiência Profissional</h2>
+
+            <ul class="experience-list">
+                <li onclick="openModal('job1')">
+                    <strong data-i18n="job1-title">Analista de Infraestrutura e Suporte Pleno</strong> – contrato: 02/2022 até o momento
+                </li>
+                
+                <li onclick="openModal('job2')">
+                    <strong data-i18n="job2-title">Analista de Suporte e Infraestrutura II</strong> contrato: 12/2020 à 02/2022
+                </li>
+                
+                <li onclick="openModal('job3')">
+                    <strong data-i18n="job3-title">Analista de Infraestrutura de TI</strong> contrato: 04/2018 à 12/2020
+                </li>
+                
+                <li onclick="openModal('job4')">
+                    <strong data-i18n="job4-title">Analista de Suporte de TI</strong> contrato: 06/2016 à 03/2018
+                </li>
+                
+                <li onclick="openModal('job5')">
+                    <strong data-i18n="job5-title">Assistente de Implantação</strong> contrato: 03/2014 à 12/2015
+                </li>
+                
+                <li onclick="openModal('job6')">
+                    <strong data-i18n="job6-title">Agente de Suporte Técnico Tahto </strong> contrato: 03/2012 à 01/2014
+                </li>
+            </ul>
+        </section>
+
+        <!-- Formação Acadêmica -->
+        <section class="section">
+            <h2 data-i18n="education-title">Formação Acadêmica</h2>
+            <ul class="education-list">
+                <li><strong>Graduação em Redes de Computadores</strong> - SENAI FATESG (02/2018 a 07/2020)</li>
+                <li><strong>Análise e Desenvolvimento de Sistemas</strong> - PUC GO (06/2015 a 12/2017)</li>
+                <li><strong>Técnico em Redes & Telecomunicações</strong> - SENAI FATESG (01/2015 a 12/2015)</li>
+                <li><strong>Técnico em Manut. de Computadores</strong> - Fund. Bahiana de Engenharia (01 a 06/2010)</li>
+                <li><strong>Técnico em Informática</strong> - Fund. Bahiana de Engenharia (07/2009 a 12/2009)</li>
+            </ul>
+        </section>
+
+        <!-- Cursos e Certificações -->
+        <section class="section">
+            <h2 data-i18n="certifications-title">Cursos e Certificações</h2>
+            <ul class="certifications-list">
+                <li><strong>Oracle Cloud Infrastructure Foundations Associate</strong> - Oracle (05/2025 a 05/2027)</li>
+                <li><strong>Kubernetes Essentials LFS158</strong> - The Linux Foundation (04/2025)</li>
+                <li><strong>DevOps Essentials Professional Certificate (DEPC)</strong> - CertiProf (08/2019)</li>
+            </ul>
+        </section>
+
+        <!-- Idiomas -->
+        <section class="section">
+            <h2 data-i18n="languages-title">Idiomas</h2>
+            <ul class="skills-list">
+                <li><strong>Inglês</strong> - Intermediário B1 🇺🇸</li>
+                <li><strong>Espanhol</strong> - Intermediário 🇪🇸</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Modais para Experiências Profissionais -->
+    <div id="job1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job1-title">Analista de Infraestrutura e Suporte Pleno - Dataprom LTDA</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job1-resp1">Administração de servidores Linux e Windows Server em múltiplas versões</li>
+                    <li data-i18n="job1-resp2">Monitoramento da infraestrutura com Zabbix e Grafana</li>
+                    <li data-i18n="job1-resp3">Criação de scripts PL/SQL para extração de dados em bancos Oracle</li>
+                    <li data-i18n="job1-resp4">Implementação de automações com scripts Bash, Python e PowerShell</li>
+                    <li data-i18n="job1-resp5">Sustentação aos balanceadores de carga NGINX e servidores web Jetty, Apache e IIS</li>
+                    <li data-i18n="job1-resp6">Execução de backups utilizando Bacula Admin Tools</li>
+                    <li data-i18n="job1-resp7">Testes de performance em APIs utilizando Postman nos ambientes PROD e HOM</li>
+                    <li data-i18n="job1-resp8">Acompanhamento de servidores em nuvem na plataforma OCI (Oracle Cloud Infrastructure)</li>
+                    <li data-i18n="job1-resp9">Gestão de Mudanças (GMUD), incluindo contato com clientes para agendamento de deploys</li>
+                    <li data-i18n="job1-resp10">Suporte às equipes de desenvolvimento e implementação de práticas SRE</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Linux</span>
+                    <span class="tech-item">Windows Server</span>
+                    <span class="tech-item">Zabbix</span>
+                    <span class="tech-item">Grafana</span>
+                    <span class="tech-item">Oracle DB</span>
+                    <span class="tech-item">PL/SQL</span>
+                    <span class="tech-item">Bash</span>
+                    <span class="tech-item">Python</span>
+                    <span class="tech-item">PowerShell</span>
+                    <span class="tech-item">NGINX</span>
+                    <span class="tech-item">Apache</span>
+                    <span class="tech-item">IIS</span>
+                    <span class="tech-item">Jetty</span>
+                    <span class="tech-item">Bacula</span>
+                    <span class="tech-item">Postman</span>
+                    <span class="tech-item">OCI</span>
+                    <span class="tech-item">SRE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job2-title">Analista de Suporte e Infraestrutura II – Oobj (12/2020 – 02/2022)</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job2-resp1">Monitoramento da infraestrutura com Zabbix e Grafana</li>
+                    <li data-i18n="job2-resp2">Administração de servidores Windows Server e Linux com motores de emissão de documentos fiscais</li>
+                    <li data-i18n="job2-resp3">Testes de performance em APIs utilizando Postman para ambientes PROD e HOM</li>
+                    <li data-i18n="job2-resp4">Criação de scripts PL/SQL para extração de dados em bancos PostgreSQL e Oracle</li>
+                    <li data-i18n="job2-resp5">Suporte às equipes de desenvolvimento de aplicações em atualizações do produto</li>
+                    <li data-i18n="job2-resp6">Gestão de Mudanças (GMUD), incluindo contato com clientes para agendamento de deploys</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Windows Server</span>
+                    <span class="tech-item">Linux</span>
+                    <span class="tech-item">Zabbix</span>
+                    <span class="tech-item">Grafana</span>
+                    <span class="tech-item">PostgreSQL</span>
+                    <span class="tech-item">Oracle DB</span>
+                    <span class="tech-item">PL/SQL</span>
+                    <span class="tech-item">Postman</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job3" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job3-title">Analista de Infraestrutura de TI – Aviso Urgente (04/2018 – 12/2020)</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job3-resp1">Administração de servidores Windows Server 2008/2012 R2 e Linux</li>
+                    <li data-i18n="job3-resp2">Configuração de softwares e patches de segurança em Windows/Linux</li>
+                    <li data-i18n="job3-resp3">Gestão de redes e infraestrutura local e em nuvem AWS</li>
+                    <li data-i18n="job3-resp4">Monitoramento da infraestrutura com Zabbix e Grafana</li>
+                    <li data-i18n="job3-resp5">Administração da plataforma Google Workspace e PABX Virtual</li>
+                    <li data-i18n="job3-resp6">Configuração e manutenção da segurança de rede (Firewall, Proxy)</li>
+                    <li data-i18n="job3-resp7">Gerenciamento do McAfee Antivírus e do servidor de e-mail Zimbra</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Windows Server</span>
+                    <span class="tech-item">Linux</span>
+                    <span class="tech-item">AWS</span>
+                    <span class="tech-item">Zabbix</span>
+                    <span class="tech-item">Grafana</span>
+                    <span class="tech-item">Google Workspace</span>
+                    <span class="tech-item">PABX Virtual</span>
+                    <span class="tech-item">Firewall</span>
+                    <span class="tech-item">Proxy</span>
+                    <span class="tech-item">McAfee</span>
+                    <span class="tech-item">Zimbra</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job4" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job4-title">Analista de Suporte de TI – Grupo empZ (06/2016 – 03/2018)</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job4-resp1">Administração e monitoramento de servidores com Zabbix e Grafana</li>
+                    <li data-i18n="job4-resp2">Configuração de softwares e patches de segurança em Windows/Linux</li>
+                    <li data-i18n="job4-resp3">Diagnóstico, instalação e manutenção de computadores e equipamentos de TI</li>
+                    <li data-i18n="job4-resp4">Configuração de acessos e permissões em sistemas corporativos: e-mail, chat, ERPs</li>
+                    <li data-i18n="job4-resp5">Suporte especializado aos usuários locais e remotos nas unidades do grupo</li>
+                    <li data-i18n="job4-resp6">Auxílio em projetos de infraestrutura e melhorias tecnológicas</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Windows</span>
+                    <span class="tech-item">Linux</span>
+                    <span class="tech-item">Zabbix</span>
+                    <span class="tech-item">Grafana</span>
+                    <span class="tech-item">ERP</span>
+                    <span class="tech-item">Suporte Técnico</span>
+                    <span class="tech-item">Redes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job5" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job5-title">Assistente de Implantação – Telemont (03/2014 – 12/2015)</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job5-resp1">Apoio na instalação e manutenção de redes estruturadas GPON</li>
+                    <li data-i18n="job5-resp2">Desenho de projetos de redes de fibra óptica em AutoCAD</li>
+                    <li data-i18n="job5-resp3">Suporte técnico básico em hardware e software</li>
+                    <li data-i18n="job5-resp4">Documentação técnica dos processos de implantação</li>
+                    <li data-i18n="job5-resp5">Atualização do inventário de equipamentos de rede</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Redes GPON</span>
+                    <span class="tech-item">Fibra Óptica</span>
+                    <span class="tech-item">AutoCAD</span>
+                    <span class="tech-item">Hardware</span>
+                    <span class="tech-item">Documentação</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job6" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-i18n="job6-title">Agente de Suporte Técnico – Tahto (03/2012 à 01/2014)</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4 data-i18n="responsibilities-title">Responsabilidades:</h4>
+                <ul>
+                    <li data-i18n="job6-resp1">Atendimento direto ao usuário final com foco em conectividade e serviços residenciais e corporativos</li>
+                    <li data-i18n="job6-resp2">Diagnóstico remoto (troubleshooting) de problemas de internet e rede (Wi-Fi, cabo, modem)</li>
+                    <li data-i18n="job6-resp3">Instalação e configuração de modens e roteadores homologados</li>
+                    <li data-i18n="job6-resp4">Suporte em configurações de provedores de acesso, DNS e autenticação PPPoE</li>
+                    <li data-i18n="job6-resp5">Abertura de OS / direcionamento técnico para atendimento presencial</li>
+                </ul>
+                
+                <h4 data-i18n="technologies-title">Tecnologias Utilizadas:</h4>
+                <div class="tech-list">
+                    <span class="tech-item">Suporte Técnico</span>
+                    <span class="tech-item">Redes</span>
+                    <span class="tech-item">Modens</span>
+                    <span class="tech-item">Roteadores</span>
+                    <span class="tech-item">DNS</span>
+                    <span class="tech-item">PPPoE</span>
+                    <span class="tech-item">CRM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dicionário de traduções
+        const translations = {
+            pt: {
+                title: "Kayo Franca – Tech Portfolio & Experience",
+                subtitle: "Analista de Infraestrutura • SRE • DevOps 👨🏾‍💻",
+                github: "GitHub",
+                linkedin: "LinkedIn",
+                email: "Email",
+                phone: "Telefone",
+                "resume-title": "Resumo Profissional",
+                "resume-p1": "Profissional de TI com mais de 10 anos de experiência em Infraestrutura e Suporte Técnico, atuando em ambientes corporativos e críticos. Experiência em administração e monitoramento de servidores Linux e Windows, com uso de ferramentas como Zabbix, Grafana, Postman e Bacula.",
+                "resume-p2": "        Habilidade em automação com Bash, Python, PowerShell e scripts PL/SQL para bancos Oracle e PostgreSQL. Atuação em sustentação de servidores web (NGINX, Apache, Jetty, IIS) e gerenciamento de infraestrutura em nuvem, especialmente Oracle Cloud Infrastructure (OCI) e AWS.",
+                "resume-p3": "        Experiência em Gestão de Mudanças (GMUD), metodologias ágeis Kanban e Scrum, e suporte a práticas SRE para alta disponibilidade e resolução rápida de incidentes. Perfil proativo com foco em melhoria contínua e comunicação eficiente com clientes e equipes.",
+                "skills-title": "Principais Competências",
+                "skill-1": "Administração de Sistemas Linux/Windows Server",
+                "skill-2": "Monitoramento (Zabbix, Grafana, Prometheus)",
+                "skill-3": "Contêinerização e Orquestração (Docker, Kubernetes)",
+                "skill-4": "Automação (Shell Script, Python, Ansible)",
+                "skill-5": "CI/CD (GitLab, GitHub Actions)",
+                "skill-6": "Bancos de Dados (Oracle, PostgreSQL, MySQL)",
+                "skill-7": "Práticas SRE e DevOps",
+                "skill-8": "Infraestrutura como Código (Terraform)",
+                "experience-title": "Experiência Profissional",
+                "education-title": "Formação Acadêmica",
+                "languages-title": "Idiomas",
+                "certifications-title": "Cursos e Certificações",
+                "responsibilities-title": "Responsabilidades:",
+                "technologies-title": "Tecnologias Utilizadas:",
+                "job1-title": "Analista de Infraestrutura e Suporte Pleno | Dataprom",
+                "job1-resp1": "Administração de servidores Linux e Windows Server em múltiplas versões",
+                "job1-resp2": "Monitoramento da infraestrutura com Zabbix e Grafana",
+                "job1-resp3": "Criação de scripts PL/SQL para extração de dados em bancos Oracle",
+                "job1-resp4": "Implementação de automações com scripts Bash, Python e PowerShell",
+                "job1-resp5": "Sustentação aos balanceadores de carga NGINX e servidores web Jetty, Apache e IIS",
+                "job1-resp6": "Execução de backups utilizando Bacula Admin Tools",
+                "job1-resp7": "Testes de performance em APIs utilizando Postman nos ambientes PROD e HOM",
+                "job1-resp8": "Acompanhamento de servidores em nuvem na plataforma OCI (Oracle Cloud Infrastructure)",
+                "job1-resp9": "Gestão de Mudanças (GMUD), incluindo contato com clientes para agendamento de deploys",
+                "job1-resp10": "Suporte às equipes de desenvolvimento e implementação de práticas SRE",
+                "job2-title": "Analista de Suporte e Infraestrutura II | Oobj Tecnologia -",
+                "job2-resp1": "Monitoramento da infraestrutura com Zabbix e Grafana",
+                "job2-resp2": "Administração de servidores Windows Server e Linux com motores de emissão de documentos fiscais",
+                "job2-resp3": "Testes de performance em APIs utilizando Postman para ambientes PROD e HOM",
+                "job2-resp4": "Criação de scripts PL/SQL para extração de dados em bancos PostgreSQL e Oracle",
+                "job2-resp5": "Suporte às equipes de desenvolvimento de aplicações em atualizações do produto",
+                "job2-resp6": "Gestão de Mudanças (GMUD), incluindo contato com clientes para agendamento de deploys",
+                "job3-title": "Analista de Infraestrutura de TI | Aviso Urgente Software Jurídico - ",
+                "job3-resp1": "Administração de servidores Windows Server 2008/2012 R2 e Linux",
+                "job3-resp2": "Configuração de softwares e patches de segurança em Windows/Linux",
+                "job3-resp3": "Gestão de redes e infraestrutura local e em nuvem AWS",
+                "job3-resp4": "Monitoramento da infraestrutura com Zabbix e Grafana",
+                "job3-resp5": "Administração da plataforma Google Workspace e PABX Virtual",
+                "job3-resp6": "Configuração e manutenção da segurança de rede (Firewall, Proxy)",
+                "job3-resp7": "Gerenciamento do McAfee Antivírus e do servidor de e-mail Zimbra",
+                "job4-title": "Analista de Suporte de TI | Grupo EmpZ -",
+                "job4-resp1": "Administração e monitoramento de servidores com Zabbix e Grafana",
+                "job4-resp2": "Configuração de softwares e patches de segurança em Windows/Linux",
+                "job4-resp3": "Diagnóstico, instalação e manutenção de computadores e equipamentos de TI",
+                "job4-resp4": "Configuração de acessos e permissões em sistemas corporativos: e-mail, chat, ERPs",
+                "job4-resp5": "Suporte especializado aos usuários locais e remotos nas unidades do grupo",
+                "job4-resp6": "Auxílio em projetos de infraestrutura e melhorias tecnológicas",
+                "job5-title": "Assistente de Implantação | Telemont Engenharia - ",
+                "job5-resp1": "Apoio na instalação e manutenção de redes estruturadas GPON",
+                "job5-resp2": "Desenho de projetos de redes de fibra óptica em AutoCAD",
+                "job5-resp3": "Suporte técnico básico em hardware e software",
+                "job5-resp4": "Documentação técnica dos processos de implantação",
+                "job5-resp5": "Atualização do inventário de equipamentos de rede",
+                "job6-title": "Agente de Suporte Técnico | Tahto -",
+                "job6-resp1": "Atendimento direto ao usuário final com foco em conectividade e serviços residenciais e corporativos",
+                "job6-resp2": "Diagnóstico remoto (troubleshooting) de problemas de internet e rede (Wi-Fi, cabo, modem)",
+                "job6-resp3": "Instalação e configuração de modens e roteadores homologados",
+                "job6-resp4": "Suporte em configurações de provedores de acesso, DNS e autenticação PPPoE",
+                "job6-resp5": "Abertura de OS / direcionamento técnico para atendimento presencial",
+                "theme-dark": "🌙 Modo Escuro",
+                "theme-light": "☀️ Modo Claro"
+            },
+            en: {
+                title: "Kayo Patryc Franca - Resume",
+                subtitle: "Infrastructure Analyst • SRE • DevOps 👨🏾‍💻",
+                github: "GitHub",
+                linkedin: "LinkedIn",
+                email: "Email",
+                phone: "Phone",
+                "resume-title": "Professional Summary",
+                "resume-p1": "Infrastructure and DevOps professional with 10 years of experience in Linux/Windows systems administration, monitoring, automation and critical environments maintenance. Specialized in SRE (Site Reliability Engineering) practices with focus on high availability, scalability and system resilience.",
+                "resume-p2": "Notable performance in high complexity environments, including electronic ticketing systems and traffic light control, with expertise in technologies such as Docker, Zabbix, GitLab CI/CD, Oracle DB and automations with Shell Script and Python. Experience in distributed systems and microservices architecture.",
+                "resume-p3": "Certified in Oracle Cloud Infrastructure and DevOps Essentials, with knowledge in Kubernetes, AWS and agile methodologies. Proactive profile, with strong analytical skills for complex problem solving and continuous process improvement.",
+                "skills-title": "Key Skills",
+                "skill-1": "Linux/Windows Server Administration",
+                "skill-2": "Monitoring (Zabbix, Grafana, Prometheus)",
+                "skill-3": "Containerization & Orchestration (Docker, Kubernetes)",
+                "skill-4": "Automation (Shell Script, Python, Ansible)",
+                "skill-5": "CI/CD (GitLab, GitHub Actions)",
+                "skill-6": "Databases (Oracle, PostgreSQL, MySQL)",
+                "skill-7": "SRE and DevOps Practices",
+                "skill-8": "Infrastructure as Code (Terraform)",
+                "experience-title": "Professional Experience",
+                "education-title": "Education",
+                "languages-title": "Languages",
+                "certifications-title": "Courses and Certifications",
+                "responsibilities-title": "Responsibilities:",
+                "technologies-title": "Technologies Used:",
+                "job1-title": "Infrastructure and Support Analyst - Mid-Level – Dataprom (02/2022 – Present)",
+                "job1-resp1": "Administration of Linux and Windows Server in multiple versions",
+                "job1-resp2": "Infrastructure monitoring with Zabbix and Grafana",
+                "job1-resp3": "Creation of PL/SQL scripts for data extraction in Oracle databases",
+                "job1-resp4": "Implementation of automations with Bash, Python and PowerShell scripts",
+                "job1-resp5": "Support for NGINX load balancers and Jetty, Apache and IIS web servers",
+                "job1-resp6": "Backup execution using Bacula Admin Tools",
+                "job1-resp7": "API performance tests using Postman in PROD and HOM environments",
+                "job1-resp8": "Monitoring of cloud servers on OCI (Oracle Cloud Infrastructure) platform",
+                "job1-resp9": "Change Management (GMUD), including customer contact for deployment scheduling",
+                "job1-resp10": "Support for development teams and implementation of SRE practices",
+                "job2-title": "Support and Infrastructure Analyst II – Oobj (12/2020 – 02/2022)",
+                "job2-resp1": "Infrastructure monitoring with Zabbix and Grafana",
+                "job2-resp2": "Administration of Windows Server and Linux servers with tax document issuance engines",
+                "job2-resp3": "API performance tests using Postman for PROD and HOM environments",
+                "job2-resp4": "Creation of PL/SQL scripts for data extraction in PostgreSQL and Oracle databases",
+                "job2-resp5": "Support for application development teams in product updates",
+                "job2-resp6": "Change Management (GMUD), including customer contact for deployment scheduling",
+                "job3-title": "IT Infrastructure Analyst – Aviso Urgente (04/2018 – 12/2020)",
+                "job3-resp1": "Administration of Windows Server 2008/2012 R2 and Linux servers",
+                "job3-resp2": "Installation, update and configuration of software and security patches on Windows/Linux",
+                "job3-resp3": "Management of local and AWS cloud networks and infrastructure",
+                "job3-resp4": "Infrastructure monitoring with Zabbix and Grafana",
+                "job3-resp5": "Administration of Google Workspace platform and Virtual PBX",
+                "job3-resp6": "Configuration and maintenance of network security (Firewall, Proxy)",
+                "job3-resp7": "Management of McAfee Antivirus and Zimbra email server",
+                "job4-title": "IT Support Analyst – Grupo empZ (06/2016 – 03/2018)",
+                "job4-resp1": "Server administration and monitoring with Zabbix and Grafana",
+                "job4-resp2": "Installation, update and configuration of software and security patches on Windows/Linux",
+                "job4-resp3": "Diagnosis, installation and maintenance of computers and IT equipment",
+                "job4-resp4": "Configuration of access and permissions in corporate systems: email, chat, ERPs",
+                "job4-resp5": "Specialized support for local and remote users in group units",
+                "job4-resp6": "Assistance in infrastructure projects and technological improvements",
+                "job5-title": "Implementation Assistant – Telemont (03/2014 – 12/2015)",
+                "job5-resp1": "Support in installation and maintenance of structured GPON networks",
+                "job5-resp2": "Design of fiber optic network projects in AutoCAD",
+                "job5-resp3": "Basic technical support in hardware and software",
+                "job5-resp4": "Technical documentation of implementation processes",
+                "job5-resp5": "Update of network equipment inventory",
+                "job6-title": "Technical Support Agent – Tahto(03/2012 – 01/2014)",
+                "job6-resp1": "Direct support to end users focused on connectivity and residential/corporate services",
+                "job6-resp2": "Remote diagnosis (troubleshooting) of internet and network problems (Wi-Fi, cable, modem)",
+                "job6-resp3": "Installation and configuration of certified modems and routers",
+                "job6-resp4": "Support in access provider settings, DNS and PPPoE authentication",
+                "job6-resp5": "Service order opening / technical routing for on-site support",
+                "theme-dark": "🌙 Dark Mode",
+                "theme-light": "☀️ Light Mode"
+            },
+            es: {
+                title: "Kayo Patryc Franca - Currículum",
+                subtitle: "Analista de Infraestructura • SRE • DevOps 👨🏾‍💻",
+                github: "GitHub",
+                linkedin: "LinkedIn",
+                email: "Email",
+                phone: "Teléfono",
+                "resume-title": "Resumen Profesional",
+                "resume-p1": "Profesional de Infraestructura y DevOps con 10 años de experiencia en administración de sistemas Linux/Windows, monitoreo, automatización y mantenimiento de entornos críticos. Especializado en prácticas SRE (Site Reliability Engineering) con enfoque en alta disponibilidad, escalabilidad y resiliencia de sistemas.",
+                "resume-p2": "Desempeño destacado en entornos de alta complejidad, incluyendo sistemas de billetaje electrónico y control semafórico, con dominio en tecnologías como Docker, Zabbix, GitLab CI/CD, Oracle DB y automatizaciones con Shell Script y Python. Experiencia en arquitectura de sistemas distribuidos y microservicios.",
+                "resume-p3": "Certificado en Oracle Cloud Infrastructure y DevOps Essentials, con conocimientos en Kubernetes, AWS y metodologías ágiles. Perfil proactivo, con fuerte capacidad analítica para resolución de problemas complejos y mejora continua de procesos.",
+                "skills-title": "Principales Competencias",
+                "skill-1": "Administración de Sistemas Linux/Windows Server",
+                "skill-2": "Monitoreo (Zabbix, Grafana, Prometheus)",
+                "skill-3": "Contenedores y Orquestación (Docker, Kubernetes)",
+                "skill-4": "Automatización (Shell Script, Python, Ansible)",
+                "skill-5": "CI/CD (GitLab, GitHub Actions)",
+                "skill-6": "Bases de Datos (Oracle, PostgreSQL, MySQL)",
+                "skill-7": "Prácticas SRE y DevOps",
+                "skill-8": "Infraestructura como Código (Terraform)",
+                "experience-title": "Experiencia Profesional",
+                "education-title": "Formación Académica",
+                "languages-title": "Idiomas",
+                "certifications-title": "Cursos y Certificaciones",
+                "responsibilities-title": "Responsabilidades:",
+                "technologies-title": "Tecnologías Utilizadas:",
+                "job1-title": "Analista de Infraestructura y Soporte Pleno – Dataprom (02/2022 – presente)",
+                "job1-resp1": "Administración de servidores Linux y Windows Server en múltiples versiones",
+                "job1-resp2": "Monitoreo de infraestructura con Zabbix y Grafana",
+                "job1-resp3": "Creación de scripts PL/SQL para extracción de datos en bancos Oracle",
+                "job1-resp4": "Implementación de automatizaciones con scripts Bash, Python y PowerShell",
+                "job1-resp5": "Soporte a balanceadores de carga NGINX y servidores web Jetty, Apache e IIS",
+                "job1-resp6": "Ejecución de backups utilizando Bacula Admin Tools",
+                "job1-resp7": "Pruebas de performance en APIs utilizando Postman en ambientes PROD y HOM",
+                "job1-resp8": "Seguimiento de servidores en nube en la plataforma OCI (Oracle Cloud Infrastructure)",
+                "job1-resp9": "Gestión de Cambios (GMUD), incluyendo contacto con clientes para agendamiento de deploys",
+                "job1-resp10": "Soporte a equipos de desarrollo e implementación de prácticas SRE",
+                "job2-title": "Analista de Soporte e Infraestructura II – Oobj (12/2020 – 02/2022)",
+                "job2-resp1": "Monitoreo de infraestructura con Zabbix y Grafana",
+                "job2-resp2": "Administración de servidores Windows Server y Linux con motores de emisión de documentos fiscales",
+                "job2-resp3": "Pruebas de performance en APIs utilizando Postman para ambientes PROD y HOM",
+                "job2-resp4": "Creación de scripts PL/SQL para extracción de datos en bancos PostgreSQL y Oracle",
+                "job2-resp5": "Soporte a equipos de desarrollo de aplicaciones en actualizaciones del producto",
+                "job2-resp6": "Gestión de Cambios (GMUD), incluyendo contacto con clientes para agendamiento de deploys",
+                "job3-title": "Analista de Infraestructura de TI – Aviso Urgente (04/2018 – 12/2020)",
+                "job3-resp1": "Administración de servidores Windows Server 2008/2012 R2 y Linux",
+                "job3-resp2": "Instalación, actualización y configuración de softwares y parches de seguridad en Windows/Linux",
+                "job3-resp3": "Gestión de redes e infraestructura local y en nube AWS",
+                "job3-resp4": "Monitoreo de infraestructura con Zabbix y Grafana",
+                "job3-resp5": "Administración de la plataforma Google Workspace y PABX Virtual",
+                "job3-resp6": "Configuración y mantenimiento de seguridad de red (Firewall, Proxy)",
+                "job3-resp7": "Gestión del Antivirus McAfee y del servidor de email Zimbra",
+                "job4-title": "Analista de Soporte de TI – Grupo empZ (06/2016 – 03/2018)",
+                "job4-resp1": "Administración y monitoreo de servidores con Zabbix y Grafana",
+                "job4-resp2": "Instalación, actualización y configuración de softwares y parches de seguridad en Windows/Linux",
+                "job4-resp3": "Diagnóstico, instalación y mantenimiento de computadoras y equipos de TI",
+                "job4-resp4": "Configuración de accesos y permisos en sistemas corporativos: email, chat, ERPs",
+                "job4-resp5": "Soporte especializado a usuarios locales y remotos en las unidades del grupo",
+                "job4-resp6": "Ayuda en proyectos de infraestructura y mejoras tecnológicas",
+                "job5-title": "Asistente de Implementación – Telemont (03/2014 – 12/2015)",
+                "job5-resp1": "Apoyo en instalación y mantenimiento de redes estructuradas GPON",
+                "job5-resp2": "Diseño de proyectos de redes de fibra óptica en AutoCAD",
+                "job5-resp3": "Soporte técnico básico en hardware y software",
+                "job5-resp4": "Documentación técnica de los procesos de implementación",
+                "job5-resp5": "Actualización del inventario de equipos de red",
+                "job6-title": "Agente de Soporte Técnico – Tahto(03/2012 – 01/2014)",
+                "job6-resp1": "Atención directa al usuario final con foco en conectividad y servicios residenciales y corporativos",
+                "job6-resp2": "Diagnóstico remoto (troubleshooting) de problemas de internet y red (Wi-Fi, cable, módem)",
+                "job6-resp3": "Instalación y configuración de módems y routers homologados",
+                "job6-resp4": "Soporte en configuraciones de proveedores de acceso, DNS y autenticación PPPoE",
+                "job6-resp5": "Apertura de OS / direccionamiento técnico para atención presencial",
+                "theme-dark": "🌙 Modo Oscuro",
+                "theme-light": "☀️ Modo Claro"
+            }
+        };
+
+        // Controle do tema
+        let isDarkMode = false;
+        const themeToggle = document.getElementById('themeToggle');
+        const languageSelect = document.getElementById('languageSelect');
+        const body = document.body;
+
+        // Função para atualizar o texto do botão de tema
+        function updateThemeText() {
+            const currentLang = languageSelect.value;
+            const themeText = themeToggle.querySelector('span');
+            const themeIcon = themeToggle.querySelector('i');
+            
+            if (isDarkMode) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                themeText.textContent = translations[currentLang]['theme-dark'];
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                themeText.textContent = translations[currentLang]['theme-light'];
+            }
+        }
+
+        // Função para atualizar o tema
+        function updateTheme() {
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+            updateThemeText();
+        }
+
+        // Função para traduzir a página
+        function translatePage(lang) {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            document.title = translations[lang]['title'];
+            localStorage.setItem('language', lang);
+            updateThemeText();
+        }
+
+        // Funções para controlar os modais
+        function openModal(jobId) {
+            const modal = document.getElementById(jobId);
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden'; // Impede rolagem da página
+        }
+
+        function closeModal() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.classList.remove('show');
+            });
+            document.body.style.overflow = 'auto'; // Restaura rolagem da página
+        }
+
+        // Fechar modal ao clicar fora do conteúdo
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal();
+            }
+        });
+
+        // Event listeners
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            updateTheme();
+        });
+
+        languageSelect.addEventListener('change', (e) => {
+            translatePage(e.target.value);
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verificar tema salvo
+            const savedTheme = localStorage.getItem('theme');
+            isDarkMode = savedTheme === 'dark';
+            
+            // Verificar idioma salvo
+            const savedLang = localStorage.getItem('language') || 'pt';
+            languageSelect.value = savedLang;
+            
+            translatePage(savedLang);
+            updateTheme();
+        });
+    </script>
+</body>
+
+</html>
